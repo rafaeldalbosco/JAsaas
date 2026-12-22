@@ -39,6 +39,9 @@ public class FiscalInfoConnection extends AsaasConnection<CustomerFiscalInfo, Ob
             lastResponseJson = httpClient.get(url);
             this.logger.log(Level.INFO, "GET RESPONSE: {0}", lastResponseJson);
             return (CustomerFiscalInfo) JsonUtil.parse(lastResponseJson, CustomerFiscalInfo.class);
+        } catch (ConnectionException ex) {
+            // preserva o código HTTP: o Asaas responde 404 quando a conta não tem informações fiscais
+            throw ex;
         } catch (Exception ex) {
             this.logger.log(Level.SEVERE, null, ex);
             throw new ConnectionException(500, ex.getMessage(), null);

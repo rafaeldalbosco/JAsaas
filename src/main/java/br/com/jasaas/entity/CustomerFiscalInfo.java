@@ -1,5 +1,7 @@
 package br.com.jasaas.entity;
 
+import br.com.jasaas.enumeration.SimpleNationalIbsCbsTaxRegime;
+import br.com.jasaas.enumeration.SimpleNationalType;
 import br.com.jasaas.util.StringUtils;
 import com.google.gson.annotations.Expose;
 
@@ -12,8 +14,16 @@ public class CustomerFiscalInfo extends AsaasEntity {
     private String municipalInscription;
     @Expose
     private String stateInscription;
+    /**
+     * Descontinuado pelo Asaas: use {@link #simpleNationalType}. O GET devolve os dois campos, mas o POST é
+     * recusado quando ambos estão preenchidos.
+     */
     @Expose
     private Boolean simplesNacional;
+    @Expose
+    private SimpleNationalType simpleNationalType;
+    @Expose
+    private SimpleNationalIbsCbsTaxRegime simpleNationalIbsCbsTaxRegime;
     @Expose
     private Boolean culturalProjectsPromoter;
     @Expose
@@ -112,12 +122,32 @@ public class CustomerFiscalInfo extends AsaasEntity {
         this.stateInscription = StringUtils.removerAcentos(stateInscription);
     }
 
+    /** @deprecated use {@link #getSimpleNationalType()} */
+    @Deprecated
     public Boolean getSimplesNacional() {
         return simplesNacional;
     }
 
+    /** @deprecated use {@link #setSimpleNationalType(SimpleNationalType)} */
+    @Deprecated
     public void setSimplesNacional(Boolean simplesNacional) {
         this.simplesNacional = simplesNacional;
+    }
+
+    public SimpleNationalType getSimpleNationalType() {
+        return simpleNationalType;
+    }
+
+    public void setSimpleNationalType(SimpleNationalType simpleNationalType) {
+        this.simpleNationalType = simpleNationalType;
+    }
+
+    public SimpleNationalIbsCbsTaxRegime getSimpleNationalIbsCbsTaxRegime() {
+        return simpleNationalIbsCbsTaxRegime;
+    }
+
+    public void setSimpleNationalIbsCbsTaxRegime(SimpleNationalIbsCbsTaxRegime simpleNationalIbsCbsTaxRegime) {
+        this.simpleNationalIbsCbsTaxRegime = simpleNationalIbsCbsTaxRegime;
     }
 
     public Boolean getCulturalProjectsPromoter() {
